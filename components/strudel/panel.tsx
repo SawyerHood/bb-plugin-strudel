@@ -7,7 +7,7 @@
 // which is what makes an agent's file edit hot-reload here.
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
-  experimental_ThreadChat as ThreadChat,
+  ThreadChat,
   useBbContext,
   useRealtime,
   useRealtimeConnectionState,
