@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 Sawyer Hood
+
 // The embedded Strudel runtime.
 //
 // The panel renders an iframe pointing at a small page that hosts Strudel's
@@ -166,8 +169,45 @@ export const INDEX_HTML = `<!doctype html>
           });
           if (count === 0) return;
           Promise.resolve(globalThis.samples(map))
-            .then(function () { post({ type: "samples", banks: Object.keys(map).length, files: count }); })
+            .then(function () {
+              post({ type: "samples", banks: Object.keys(map).length, files: count });
+              return warmSamples(map);
+            })
             .catch(function (error) { post({ type: "error", stage: "samples", message: String(error) }); });
+        }
+
+        // samples() only registers the banks — superdough fetches and decodes
+        // a sound lazily, on its first trigger. So a large loop can lose a
+        // race against the transport: the sampler logs "loading sound X took
+        // too long" and drops that note. It is worst for exactly the sounds
+        // you notice, because big files are usually the musical centrepiece
+        // and often play on bar 0; a dropped hit on a sample that only
+        // retriggers every 8 bars leaves a long, obvious hole.
+        //
+        // loadBuffer() fills the same loadCache the trigger path reads, so
+        // decoding every bank up front means the first bar plays complete.
+        // Best-effort and non-blocking: a file that fails here just falls
+        // back to being fetched on demand, exactly as before.
+        function warmSamples(map) {
+          if (typeof globalThis.loadBuffer !== "function") return null;
+          if (typeof globalThis.getAudioContext !== "function") return null;
+          var context = globalThis.getAudioContext();
+          var pending = [];
+          Object.keys(map).forEach(function (bank) {
+            map[bank].forEach(function (url) {
+              try {
+                pending.push(
+                  Promise.resolve(globalThis.loadBuffer(url, context, bank)).catch(function () {}),
+                );
+              } catch (error) {
+                /* a malformed url should not stop the rest warming */
+              }
+            });
+          });
+          if (pending.length === 0) return null;
+          return Promise.all(pending).then(function () {
+            post({ type: "samplesWarm", files: pending.length });
+          });
         }
 
         // Follow the BB app's light/dark mode. setTheme swaps the whole
@@ -214,6 +254,49 @@ export const INDEX_HTML = `<!doctype html>
           } catch (error) {
             /* nothing to resume yet */
           }
+          ensureWorklets();
+        }
+
+        // Superdough's worklet-backed effects — shape, crush, coarse, distort,
+        // the whole tremolo family, ftype('24db')'s ladder filter, and the
+        // supersaw/pulse/bytebeat oscillators — each construct an
+        // AudioWorkletNode at trigger time, which requires
+        // audioWorklet.addModule() to have run. That call lives in
+        // superdough's initAudio(), and <strudel-editor> never invokes it: the
+        // component boots the editor and prebakes the sample banks, but
+        // nothing initialises audio. Without this, every one of those effects
+        // throws "AudioWorklet does not have a valid AudioWorkletGlobalScope"
+        // inside getTrigger and its track goes silent — no error surfaces in
+        // the panel, the transport still runs, and the song looks like it is
+        // playing. Idempotent: superdough only loads the modules once.
+        var workletsPending = false;
+        var workletsLoaded = false;
+        function ensureWorklets() {
+          if (workletsLoaded || workletsPending) return;
+          if (typeof globalThis.initAudio !== "function") {
+            post({
+              type: "error",
+              stage: "worklets",
+              message: "initAudio() is unavailable; worklet effects will be silent",
+            });
+            return;
+          }
+          workletsPending = true;
+          Promise.resolve(globalThis.initAudio()).then(
+            function () {
+              workletsPending = false;
+              workletsLoaded = true;
+            },
+            function (error) {
+              // Left un-loaded so the next play retries it.
+              workletsPending = false;
+              post({
+                type: "error",
+                stage: "worklets",
+                message: String((error && error.message) || error),
+              });
+            },
+          );
         }
 
         // StrudelMirror exposes the document as .code; fall back to the
@@ -300,7 +383,10 @@ export const INDEX_HTML = `<!doctype html>
             var prebake = window.strudel && window.strudel.prebake;
             return Promise.resolve(prebake ? prebake() : null)
               .catch(function () { /* default banks are best-effort */ })
-              .then(function () { return waitForGlobals(20000); });
+              .then(function () { return waitForGlobals(20000); })
+              // Register the audio worklets up front rather than on first
+              // play, so the very first evaluation already has them.
+              .then(function () { ensureWorklets(); });
           })
           .then(function () {
             ready = true;

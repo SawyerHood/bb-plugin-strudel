@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 Sawyer Hood
+
 // Reads and writes the song/sample library.
 //
 // Every path here belongs to a BB machine, not necessarily the machine the

@@ -1,4 +1,7 @@
 #!/bin/sh
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 Sawyer Hood
+
 # Build this plugin, ship changed files to the machine running the BB server,
 # and reload it.
 #

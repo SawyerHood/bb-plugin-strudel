@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 Sawyer Hood
+
 /**
  * Plugin/registry flavor of the app's `hooks/useBrowserDimmingModal.ts`: a
  * no-op. In the host app this hook hides the native in-app browser

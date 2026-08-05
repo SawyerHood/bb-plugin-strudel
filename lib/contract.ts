@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 Sawyer Hood
+
 // The RPC contract shared by the backend and the panel. app.tsx imports only
 // its type, so nothing in here reaches the frontend bundle at runtime.
 import { defineRpcContract, type StandardSchemaV1 } from "@bb/plugin-sdk";

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 Sawyer Hood
+
 /**
  * Plugin flavor of the app's `lib/portal-scope.ts` (registry override —
  * component files are byte-identical between the app and the registry; only

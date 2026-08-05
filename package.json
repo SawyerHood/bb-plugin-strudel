@@ -2,6 +2,11 @@
   "name": "bb-plugin-strudel",
   "version": "0.1.0",
   "type": "module",
+  "license": "AGPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SawyerHood/bb-plugin-strudel.git"
+  },
   "engines": {
     "bb": ">=0.33",
     "bbPluginSdk": "^0.4.1"

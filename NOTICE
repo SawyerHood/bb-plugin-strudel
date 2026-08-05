@@ -1,0 +1,43 @@
+bb-plugin-strudel
+Copyright (C) 2026 Sawyer Hood
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU Affero General Public License as published by the Free
+Software Foundation, either version 3 of the License, or (at your option) any
+later version. See the LICENSE file for the full text.
+
+Third-party components
+----------------------
+
+Strudel (https://strudel.cc — https://codeberg.org/uzu/strudel)
+  Copyright (C) the Strudel authors
+  Licensed under AGPL-3.0-or-later.
+
+  This plugin does not contain Strudel source. At run time it downloads the
+  published `@strudel/repl` bundle from unpkg, caches it in the plugin data
+  directory, and serves it into the panel page together with this plugin's own
+  code (see lib/embed.ts). The page and the bundle run as one work in the
+  browser, so this plugin carries the same license as Strudel.
+
+  To get the Strudel source that matches the cached bundle, run:
+    npm pack @strudel/repl@1.3.0
+  or clone https://codeberg.org/uzu/strudel.
+
+shadcn/ui (https://ui.shadcn.com)
+  Copyright (c) 2023 shadcn
+  Licensed under the MIT License.
+  Files under components/ui/ derive from shadcn/ui primitives.
+
+BB plugin SDK (https://github.com/ymichael/bb)
+  Licensed under the MIT License.
+  The declaration files under types/ come from BB's `@bb/plugin-sdk` package.
+
+MIT-licensed material stays available under the MIT License on its own. It is
+distributed here as part of a larger AGPL-3.0-or-later work.
+
+Sounds and samples
+------------------
+
+Songs and sample banks in a user's library are that user's own content. This
+plugin does not distribute audio. Strudel's default sample sets load from
+Strudel's own servers at run time and keep their own licenses.

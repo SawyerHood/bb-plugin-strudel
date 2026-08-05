@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 Sawyer Hood
+
 // The Strudel REPL panel: library on the left, the embedded Strudel editor in
 // the middle, the song's agent thread on the right.
 //
