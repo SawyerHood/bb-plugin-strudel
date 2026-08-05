@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 Sawyer Hood
+
 // bb-plugin-strudel — frontend entry.
 //
 // One nav panel that owns the whole Strudel surface. The panel component
