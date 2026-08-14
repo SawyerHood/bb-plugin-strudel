@@ -5,7 +5,7 @@
 //
 // One nav panel that owns the whole Strudel surface. The panel component
 // renders full-bleed under the shared app header, so it does its own layout.
-import { definePluginApp } from "@bb/plugin-sdk/app";
+import { definePluginApp } from "@get-bb/plugin-sdk/app";
 import { StrudelPanel } from "@/components/strudel/panel";
 
 export default definePluginApp((app) => {

@@ -8,7 +8,7 @@
 // node_modules being present next to the plugin on the BB server host. These
 // combinators keep the backend dependency-free so a path install works on any
 // host without an npm install.
-import type { StandardSchemaV1 } from "@bb/plugin-sdk";
+import type { StandardSchemaV1 } from "@get-bb/plugin-sdk";
 
 export type Schema<T> = StandardSchemaV1<T, T>;
 

@@ -10,7 +10,7 @@
 import { readFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { dirname } from "node:path";
-import type { BbPluginApi } from "@bb/plugin-sdk";
+import type { BbPluginApi } from "@get-bb/plugin-sdk";
 import { rpcContract } from "./lib/contract";
 import {
   INDEX_HTML,

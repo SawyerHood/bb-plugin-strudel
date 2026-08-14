@@ -9,7 +9,7 @@
   },
   "engines": {
     "bb": ">=0.33",
-    "bbPluginSdk": "^0.4.1"
+    "bbPluginSdk": ">=0.4.4"
   },
   "bb": {
     "name": "Strudel",
@@ -40,6 +40,7 @@
     "typescript": "^5.7.0",
     "zod": "^4.3.6",
     "@radix-ui/react-dialog": "^1.1.19",
-    "vaul": "^1.1.2"
+    "vaul": "^1.1.2",
+    "@get-bb/plugin-sdk": "0.4.4"
   }
 }
