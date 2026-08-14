@@ -13,7 +13,7 @@
 // The 2MB Strudel bundle is cached in the plugin's data directory — server
 // local by definition, so node:fs is the right tool for it.
 import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
-import type { BbPluginApi } from "@bb/plugin-sdk";
+import type { BbPluginApi } from "@get-bb/plugin-sdk";
 
 /** Pinned so a CDN release never changes the runtime under a saved song. */
 export const STRUDEL_REPL_VERSION = "1.3.0";

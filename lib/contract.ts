@@ -3,7 +3,7 @@
 
 // The RPC contract shared by the backend and the panel. app.tsx imports only
 // its type, so nothing in here reaches the frontend bundle at runtime.
-import { defineRpcContract, type StandardSchemaV1 } from "@bb/plugin-sdk";
+import { defineRpcContract, type StandardSchemaV1 } from "@get-bb/plugin-sdk";
 import { arr, bool, lit, nul, nullable, num, obj, opt, str } from "./schema";
 
 const song = obj({

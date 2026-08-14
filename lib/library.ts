@@ -6,7 +6,7 @@
 // Every path here belongs to a BB machine, not necessarily the machine the
 // server runs on, so all file I/O goes through bb.sdk.files with an explicit
 // (possibly undefined = server host) hostId and a confining rootPath.
-import type { BbPluginApi } from "@bb/plugin-sdk";
+import type { BbPluginApi } from "@get-bb/plugin-sdk";
 
 export const SONG_EXTENSIONS = [".str", ".strudel", ".js"] as const;
 export const SAMPLE_EXTENSIONS = [
